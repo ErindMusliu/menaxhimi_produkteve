@@ -55,7 +55,7 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
         $file_ext = strtolower(pathinfo($file_name,PATHINFO_EXTENSION));
         $new_file = uniqid('photo',true).".".$file_ext;
 
-        if(!move_uploaded_file($file_tmp,"image/" . $new_file)){
+        if(!move_uploaded_file($file_tmp,"image/".$new_file)){
             die("Gabim");
         }
     }
