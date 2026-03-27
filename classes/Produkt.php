@@ -3,8 +3,8 @@
 include_once("../config/Database.php");
 
 class Produkt extends Database{
-    public function shtoProdukt($emri, $pershkrimi, $cmimi, $sasia, $kategoria_id){
-        $sql = "insert into produktet(emri, pershkrimi, cmimi, sasia, kategoria_id) value('$emri', '$pershkrimi', '$cmimi', '$sasia', '$kategoria_id')";
+    public function shtoProdukt($emri, $pershkrimi, $cmimi, $sasia, $foto, $kategoria_id){
+        $sql = "insert into produktet(emri, pershkrimi, cmimi, sasia, foto, kategoria_id) value('$emri', '$pershkrimi', '$cmimi', '$sasia', '$foto', '$kategoria_id')";
 
         $result = $this->conn->query($sql);
 

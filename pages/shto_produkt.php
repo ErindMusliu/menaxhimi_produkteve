@@ -51,11 +51,11 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
         $file_tmp = $_FILES['foto']['tmp_name'];
         $file_type = $_FILES['foto']['type'];
 
-        $extensions = ['jpg','png','jpeg'];
+        $extensions = ['jpg','png','jpeg','wepb'];
         $file_ext = strtolower(pathinfo($file_name,PATHINFO_EXTENSION));
         $new_file = uniqid('photo',true).".".$file_ext;
 
-        if(!move_uploaded_file($file_tmp,"image/".$new_file)){
+        if(!move_uploaded_file($file_tmp,"image/" . $new_file)){
             die("Gabim");
         }
     }
@@ -72,7 +72,7 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
 
     else{
         $produkt = new Produkt();
-        $produktet = $produkt->shtoProdukt($emri, $pershkrimi, $cmimi, $sasia, $kategoria);
+        $produktet = $produkt->shtoProdukt($emri, $pershkrimi, $cmimi, $sasia, $new_file, $kategoria);
 
         if($produktet){
             header("Location:../index.php");
