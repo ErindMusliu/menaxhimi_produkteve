@@ -45,6 +45,25 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
         $error[] = "Ju lutem zgjedheni Kategorine";
     }
 
+    if(isset($_FILES['foto']) && $_FILES['foto']['error'] == 0){
+        $file_name = $_FILES['foto']['name'];
+        $file_size = $_FILES['foto']['size'];
+        $file_tmp = $_FILES['foto']['tmp_name'];
+        $file_type = $_FILES['foto']['type'];
+
+        $extensions = ['jpg','png','jpeg'];
+        $file_ext = strtolower(pathinfo($file_name,PATHINFO_EXTENSION));
+        $new_file = uniqid('photo',true).".".$file_ext;
+
+        if(!move_uploaded_file($file_tmp,"image/".$new_file)){
+            die("Gabim");
+        }
+    }
+
+    else{
+        $error[] = "Ju lutem beni upload foton e produktit";
+    }
+
     if(count($error) > 0){
         foreach($error as $e){
             echo $e."<br>";
